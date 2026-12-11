@@ -63,8 +63,8 @@ a{color:var(--roxo)}
 </div>
 <div id="picos"></div></div>
 <div class="card" id="det" style="display:none"><h2 id="pnome"></h2><p id="pinfo" style="font-size:.93rem;line-height:1.55"></p><div class="chips" id="pchips"></div><p id="plinks" style="margin-top:.8rem;font-size:.85rem"></p></div>
-<div class="card"><h2>🧭 Atlas × Mapa</h2><p>Este é o <strong>Atlas</strong>: fichas com detalhes de cada pico. Para ver a localização no mapa interativo (OpenStreetMap), use o <a href="https://acarolmourad-commits.github.io/asf-mapa/">ASF Mapa</a>. Combine com a <a href="https://acarolmourad-commits.github.io/asf-previsao/">Previsão</a> e o <a href="https://previsao.asf.surf/">Vento ao vivo</a>.</p></div>
-<div class="card"><h2>🌐 Ecossistema ASF</h2><p>Ganhe XP aqui e veja seu progresso no <a href="https://acarolmourad-commits.github.io/asf-ranking/">ASF Ranking</a>. Explore tudo no <a href="https://acarolmourad-commits.github.io/">Hub ASF</a>.</p></div>
+<div class="card"><h2>🧭 Atlas × Mapa</h2><p>Este é o <strong>Atlas</strong>: fichas com detalhes de cada pico. Para ver a localização no mapa interativo (OpenStreetMap), use o <a href="https://mapa.asf.surf/">ASF Mapa</a>. Combine com a <a href="https://previsao.asf.surf/">Previsão</a> e o <a href="https://previsao.asf.surf/">Vento ao vivo</a>.</p></div>
+<div class="card"><h2>🌐 Ecossistema ASF</h2><p>Ganhe XP aqui e veja seu progresso no <a href="https://ranking.asf.surf/">ASF Ranking</a>. Explore tudo no <a href="https://asf.surf/">Hub ASF</a>.</p></div>
 <section>
 <h2 style="font-size:19px;margin:22px 0 4px">Perguntas frequentes</h2>
 <details><summary>Qual a diferença entre o ASF Atlas e o ASF Mapa?</summary><p>O ASF Mapa é o mapa interativo (OpenStreetMap) com a localização dos picos; o ASF Atlas é o guia em fichas, com nível, swell, vento e perfil de cada pico.</p></details>
@@ -97,7 +97,7 @@ const P=[
 function cor(n){return n==='Iniciante'?'#0B8A5F':n==='Intermediário'?'#9A6B00':n==='Avançado'?'#B42318':'#7b2ff7'}
 function render(list){document.getElementById('picos').innerHTML=list.map(i=>{const p=P[i];return `<button style="display:block;width:100%;text-align:left;background:#fff;color:var(--roxo);border:2px solid var(--roxo)" onclick="ver(${i})">📍 ${p.n} <span style="float:right;font-size:.75rem;color:${cor(p.nivel)}">${p.nivel}</span></button>`}).join('')}
 window.filtrar=n=>{render(n==='todos'?P.map((_,i)=>i):P.map((p,i)=>p.nivel===n||p.nivel==='Todos'?i:-1).filter(i=>i>=0))};
-window.ver=i=>{const p=P[i];document.getElementById('det').style.display='block';document.getElementById('pnome').textContent='📍 '+p.n;document.getElementById('pinfo').textContent=p.d;document.getElementById('pchips').innerHTML=`<span>🏄 ${p.nivel}</span><span>🌊 Swell: ${p.swell}</span><span>💨 Vento ideal: ${p.vento}</span>`;document.getElementById('plinks').innerHTML='Ver no <a href="https://acarolmourad-commits.github.io/asf-mapa/">ASF Mapa</a> · <a href="https://acarolmourad-commits.github.io/asf-previsao/">Previsão</a> · <a href="https://acarolmourad-commits.github.io/asf-praias/">Guia de praias</a>';addXP(5);document.getElementById('det').scrollIntoView({behavior:'smooth'})};
+window.ver=i=>{const p=P[i];document.getElementById('det').style.display='block';document.getElementById('pnome').textContent='📍 '+p.n;document.getElementById('pinfo').textContent=p.d;document.getElementById('pchips').innerHTML=`<span>🏄 ${p.nivel}</span><span>🌊 Swell: ${p.swell}</span><span>💨 Vento ideal: ${p.vento}</span>`;document.getElementById('plinks').innerHTML='Ver no <a href="https://mapa.asf.surf/">ASF Mapa</a> · <a href="https://previsao.asf.surf/">Previsão</a> · <a href="https://praias.asf.surf/">Guia de praias</a>';addXP(5);document.getElementById('det').scrollIntoView({behavior:'smooth'})};
 render(P.map((_,i)=>i));
 </script>
 
